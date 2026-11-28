@@ -286,11 +286,16 @@ namespace GizaTraffic.BasicData
                     await _unitOfWork.Complete();
                     vehicleImpoundID = vehicleImpound.VehicleImpoundId;
                     var savedImagePath = await PrintQRCodeImage();
-                    EmptyScreen();
                     if (vehicleImpoundID > 0)
                         Helper.ShowMessage("تم تعديل بيانات حجز السيارة بنجاح");
                     else
-                        Helper.ShowMessage($"تم حفظ بيانات حجز السيارة بنجاح\nمسار حفظ الQR Code :\n{savedImagePath}");
+                    {
+                        if(string.IsNullOrWhiteSpace(savedImagePath))
+                            Helper.ShowMessage("تم حفظ بيانات حجز السيارة بنجاح");
+                        else
+                            Helper.ShowMessage($"تم حفظ بيانات حجز السيارة بنجاح\nمسار حفظ الQR Code :\n{savedImagePath}");
+                    }
+                    EmptyScreen();
                 }
             }
             catch (Exception ex)
