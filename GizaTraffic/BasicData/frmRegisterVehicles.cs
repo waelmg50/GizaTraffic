@@ -278,15 +278,18 @@ namespace GizaTraffic.BasicData
                         VehicleType = ddlVehicleType.Text,
                         VehicleSector = ddlVehicleSector.Text
                     };
-
+                    bool isUpdate = true;
                     if (vehicleImpoundID > 0)
                         await _unitOfWork.repVehiclesImpounds.Update(vehicleImpound, vehicleImpoundID);
                     else
+                    {
                         await _unitOfWork.repVehiclesImpounds.Add(vehicleImpound);
+                        isUpdate = false;
+                    }
                     await _unitOfWork.Complete();
                     vehicleImpoundID = vehicleImpound.VehicleImpoundId;
                     var savedImagePath = await PrintQRCodeImage();
-                    if (vehicleImpoundID > 0)
+                    if (isUpdate)
                         Helper.ShowMessage("تم تعديل بيانات حجز السيارة بنجاح");
                     else
                     {
